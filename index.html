@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>NOVA OS</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--glass:rgba(255,255,255,.13);--line:rgba(255,255,255,.22);--text:#fff;--muted:rgba(255,255,255,.68);--accent:#a9d7ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);background:#080b14}
+body{background-image:radial-gradient(ellipse at 18% 12%,#37547d 0,transparent 42%),radial-gradient(ellipse at 85% 80%,#563b78 0,transparent 38%),linear-gradient(145deg,#090d18,#182b43 55%,#11101f);background-size:cover;background-position:center}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer}.screen{height:100dvh;width:100%;position:relative;overflow:hidden;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.status{height:34px;display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:0 8px;position:relative;z-index:10}.island{position:absolute;left:50%;top:8px;transform:translateX(-50%);height:27px;min-width:112px;padding:0 14px;border-radius:30px;background:#020204;box-shadow:0 2px 15px #0008;z-index:12;display:flex;align-items:center;justify-content:center;font-size:10px;color:#ddd;transition:.25s}.island.active{min-width:190px;height:42px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:18px 4px 8px}.date{font-size:13px;color:var(--muted)}.greeting{font-size:26px;font-weight:650;letter-spacing:-.8px}
+.widget{margin:14px 0 22px;padding:17px 18px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(130deg,#ffffff20,#ffffff09);backdrop-filter:blur(28px) saturate(160%);box-shadow:0 12px 35px #0002}.clock{font-size:48px;font-weight:250;letter-spacing:-2px}.widget small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px;overflow:auto;max-height:calc(100dvh - 300px);padding:4px 0 18px;scrollbar-width:none}.appicon{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;background:none}.appicon .glyph{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#ffffff55,#ffffff12);border:1px solid #ffffff55;box-shadow:0 8px 22px #0003;backdrop-filter:blur(18px);text-shadow:0 2px 5px #0005}.appicon span:last-child{font-size:11px;text-shadow:0 1px 4px #000}
+.dock{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:16px;right:16px;padding:12px;border-radius:27px;background:#ffffff20;border:1px solid #ffffff40;backdrop-filter:blur(30px) saturate(160%);display:flex;justify-content:space-around;z-index:8}.dock .glyph{width:51px;height:51px;border-radius:15px}
+.panel{position:absolute;inset:0;z-index:30;padding:calc(env(safe-area-inset-top) + 44px) 18px 30px;background:linear-gradient(145deg,#ffffff35,#ffffff12);backdrop-filter:blur(45px) saturate(180%);transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:auto}.panel.open{transform:translateY(0)}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-weight:650}.close{background:#ffffff24;border:1px solid #ffffff35;border-radius:50%;width:34px;height:34px}.toggles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toggle{padding:18px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff25;text-align:left}.toggle b{display:block;margin-top:8px}.brightness{width:100%;margin:20px 0;accent-color:white}
+.appview{position:absolute;inset:0;z-index:20;background:linear-gradient(160deg,#172237,#0a0d16 65%);transform:translateY(110%);transition:.3s;overflow:auto;padding:calc(env(safe-area-inset-top) + 45px) 18px calc(env(safe-area-inset-bottom) + 35px)}.appview.open{transform:translateY(0)}.apphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.apphead h2{margin:0;font-size:23px}.glasscard{padding:17px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff20;margin:12px 0}.action{padding:12px 15px;border-radius:14px;background:#ffffff20;border:1px solid #ffffff28;margin:5px 5px 5px 0}.field{width:100%;padding:13px;border-radius:13px;border:1px solid #ffffff30;background:#ffffff12;margin:8px 0}.muted{color:var(--muted);font-size:13px}.photoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.photoGrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:10px;background:#ffffffb8;z-index:50}
+#cameraVideo{width:100%;border-radius:20px;background:#000;max-height:52vh;object-fit:cover}input[type=range]{width:100%}
+@media(min-width:600px){.screen{max-width:430px;margin:auto;border-left:1px solid #ffffff20;border-right:1px solid #ffffff20}.panel,.appview{max-width:430px;left:50%;transform:translate(-50%,-110%)}.panel.open{transform:translate(-50%,0)}.appview.open{transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<div class="screen" id="screen">
+  <div class="status" id="status"><span id="statusTime">9:41</span><span>●●●  ▰</span></div>
+  <div class="island" id="island">NOVA</div>
+  <div class="topline"><div><div class="date" id="dateText">Monday, December 26</div><div class="greeting">Good evening</div></div><button class="action" onclick="openPanel()">⌄ Control</button></div>
+  <section class="widget"><div class="clock" id="clock">9:41</div><small id="subDate">Welcome to NOVA</small></section>
+  <div class="grid" id="appGrid"></div>
+  <div class="dock" id="dock"></div>
+
+  <section class="panel" id="controlPanel">
+    <div class="panelhead"><span>Control Center</span><button class="close" onclick="closePanel()">×</button></div>
+    <div class="toggles">
+      <button class="toggle" onclick="toggleState(this)">◉<b>Airplane mode</b><small class="muted">Visual demo</small></button>
+      <button class="toggle" onclick="toggleState(this)">◉<b>Wi-Fi</b><small class="muted">System control unavailable</small></button>
+      <button class="toggle" onclick="toggleState(this)">◉<b>Bluetooth</b><small class="muted">System control unavailable</small></button>
+      <button class="toggle" onclick="toggleState(this)">◐<b>Dark appearance</b><small class="muted">Visual toggle</small></button>
+    </div>
+    <div class="glasscard">☀ Brightness (preview only)<input class="brightness" type="range" min="20" max="100" value="85"></div>
+    <div class="glasscard"><b>Notifications</b><p class="muted">You're all caught up.</p></div>
+  </section>
+
+  <section class="appview" id="appView">
+    <div class="apphead"><h2 id="appTitle">App</h2><button class="close" onclick="closeApp()">×</button></div>
+    <div id="appContent"></div>
+  </section>
+  <div class="homebar"></div>
+</div>
+<script src="app.js"></script>
+</body></html>
